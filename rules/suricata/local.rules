@@ -1,0 +1,14 @@
+
+# mayur.sus - Local Suricata Detection Rules
+
+# Detect ICMP ping traffic
+alert icmp any any -> any any (msg:"MAYUR.SUS ICMP Ping Detected"; sid:1000001; rev:1;)
+
+# Detect HTTP traffic
+alert http any any -> any any (msg:"MAYUR.SUS HTTP Traffic Detected"; sid:1000002; rev:1;)
+
+# Detect SSH connections
+alert tcp any any -> any 22 (msg:"MAYUR.SUS SSH Connection Detected"; flags:S; sid:1000003; rev:1;)
+
+# Detect DNS requests
+alert dns any any -> any any (msg:"MAYUR.SUS DNS Query Detected"; sid:1000004; rev:1;)

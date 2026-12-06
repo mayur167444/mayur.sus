@@ -1,0 +1,103 @@
+name: mayur.sus - Script Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-bash:
+    name: Validate Bash Scripts
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for directory in scripts installers/linux installers/macos attacks; do
+            if [[ -d "$directory" ]]; then
+              for file in "$directory"/*.sh; do
+                [[ -f "$file" ]] || continue
+                echo "Checking $file"
+                bash -n "$file"
+              done
+            fi
+          done
+
+          echo "All Bash syntax checks passed."
+
+  validate-powershell:
+    name: Validate PowerShell Scripts
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check PowerShell syntax
+        shell: pwsh
+        run: |
+          $PSVersionTable.PSVersion
+
+          $files = Get-ChildItem `
+            -Path "installers/windows" `
+            -Filter "*.ps1" `
+            -File
+
+          foreach ($file in $files) {
+            $tokens = $null
+            $errors = $null
+
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              $file.FullName,
+              [ref]$tokens,
+              [ref]$errors
+            ) | Out-Null
+
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object {
+                Write-Error $_
+              }
+              exit 1
+            }
+
+            Write-Host "Syntax OK: $($file.Name)"
+          }
+
+          Write-Host "PowerShell syntax checks completed."
+
+      - name: Run Windows environment checker
+        shell: pwsh
+        run: |
+          & "./installers/windows/check_environment.ps1"
+
+  validate-platform-checkers:
+    name: Test Platform Environment Checkers
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            script: installers/linux/check_environment.sh
+          - os: macos-latest
+            script: installers/macos/check_environment.sh
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run environment checker
+        shell: bash
+        run: bash "${{ matrix.script }}"

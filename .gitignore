@@ -1,0 +1,83 @@
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.calderavenv/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+logs/*
+!logs/.gitkeep
+
+# Generated test samples
+test_samples/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Generated reports
+reports/
+
+# Runtime data
+var/
+downloads/
+# React dashboard
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.vite/
+# Python virtual environments
+.venv*/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated Suricata logs
+backend/*-logs/
+backend/*-logs*/
+backend/fast.log
+backend/stats.log
+backend/suricata.log
+
+# Cowrie runtime data
+cowrie-lab/var/
+
+# Generated Snort runtime logs
+logs/snort/alert_json.txt
+
+# Cowrie virtual environment
+cowrie-lab/cowrie-env/
+
+# Editor and temporary backups
+*.bak
+
+# Local database backups
+*.db-*
+*.db.*
+*.sqlite-*
+*.sqlite.*
+
+# Local runtime logs
+logs/
+
+# Local Cowrie environment configuration
+cowrie-lab/etc/cowrie.cfg

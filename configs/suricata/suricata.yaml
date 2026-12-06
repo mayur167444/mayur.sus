@@ -1,0 +1,28 @@
+# mayur.sus - Suricata configuration template
+# Merge these settings into the official suricata.yaml
+# supplied by your installed Suricata version.
+
+%YAML 1.1
+---
+
+vars:
+  address-groups:
+    HOME_NET: "[127.0.0.1]"
+    EXTERNAL_NET: "!$HOME_NET"
+
+default-rule-path: /etc/suricata/rules
+
+rule-files:
+  - suricata.rules
+  - local.rules
+
+# mayur.sus local rules:
+# Copy rules/suricata/local.rules into the configured rule directory.
+
+# Logging preference:
+# Enable eve-log in the official configuration.
+# Include alert, dns, http and flow event types.
+
+# IMPORTANT:
+# This is a project template, not a complete standalone
+# replacement for the official Suricata configuration.

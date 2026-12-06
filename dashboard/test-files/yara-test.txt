@@ -1,0 +1,1 @@
+This is a MAYUR_SUS_TEST_STRING for YARA detection.
