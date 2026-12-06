@@ -74,55 +74,56 @@ Current dashboard features:
 
 **Current capability:** The dashboard presents backend metrics, security events, alerts, incidents, endpoint and honeypot views, and reports.
 
-## 📂 Project Structure
+### 📸 Dashboard Screenshots
+
+| SOC Dashboard | Security Alerts |
+|---|---|
+| ![Dashboard](screenshots/dashboard.jpg) | ![Alerts](screenshots/alerts.jpg) |
+
+| Incident Management | Network Monitoring |
+|---|---|
+| ![Incidents](screenshots/incidents.jpg) | ![Network](screenshots/network.jpg) |
+
+| Endpoint Monitoring | Cowrie Honeypot |
+|---|---|
+| ![Endpoints](screenshots/endpoints.jpg) | ![Honeypot](screenshots/honeypot.jpg) |
+
+## 📂 **Project Structure**
 
 ```text
 mayur.sus/
 ├── .github/
 │   └── workflows/
-│       └── validate.yml
 ├── attacks/
-│   ├── README.md
-│   ├── malware_test.sh
-│   ├── network_simulation.sh
-│   └── ssh_test.sh
+├── backend/
+│   ├── app/
+│   │   ├── adapters/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── db/
+│   │   ├── rules/
+│   │   │   └── yara/
+│   │   ├── schemas/
+│   │   └── services/
+│   └── tests/
 ├── configs/
 │   ├── cowrie/
 │   ├── osquery/
 │   ├── suricata/
 │   └── wazuh/
 ├── dashboard/
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── vite.config.js
 │   └── src/
-│       ├── App.jsx
-│       ├── index.css
-│       └── main.jsx
 ├── docs/
-│   ├── architecture.md
-│   ├── dashboard.md
-│   ├── detection_examples.md
-│   ├── installation.md
-│   ├── platform_compatibility.md
-│   ├── project_status.md
-│   └── troubleshooting.md
 ├── installers/
 │   ├── linux/
 │   ├── macos/
-│   ├── windows/
-│   └── README.md
-├── logs/
+│   └── windows/
 ├── rules/
+│   ├── snort/
 │   ├── suricata/
 │   └── yara/
 ├── scripts/
-│   ├── install_cowrie.sh
-│   ├── install_osquery.sh
-│   ├── install_suricata.sh
-│   ├── install_wazuh.sh
-│   └── install_yara_clamav.sh
+├── screenshots/
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -178,7 +179,7 @@ Implemented capabilities:
 - Network, endpoint and honeypot event views.
 - Security reports with CSV export.
 - osquery endpoint inventory, Lab Settings and system diagnostics.
-- Backend test suite: 202 tests passed.
+- Backend test suite: 221 tests passed.
 - Dashboard production build verified.
 
 Integration notes:
