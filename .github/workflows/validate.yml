@@ -75,10 +75,6 @@ jobs:
 
           Write-Host "PowerShell syntax checks completed."
 
-      - name: Run Windows environment checker
-        shell: pwsh
-        run: |
-          & "./installers/windows/check_environment.ps1"
 
   validate-platform-checkers:
     name: Test Platform Environment Checkers
